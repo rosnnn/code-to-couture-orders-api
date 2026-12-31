@@ -55,7 +55,7 @@ New orders default to `pending`. Accepted statuses are `pending`, `paid`, `shipp
 
 - OpenAPI contract and response examples: [`openapi.yaml`](openapi.yaml)
 - Importable Postman collection: [`postman/Code-To-Couture-Orders.postman_collection.json`](postman/Code-To-Couture-Orders.postman_collection.json)
-- Set the collection's `baseUrl` to the deployed origin and `apiKey` to the deployment secret. Run Health, Create, Read, Update, then Cancel. Create saves the order ID to a collection variable.
+- The collection's `baseUrl` is set to the live deployment. Set `apiKey` to the deployment secret in Postman (keep it local). Run Health, Create, Read, Update, then Cancel. Create saves the order ID to a collection variable.
 - After deployment, set `BASE_URL` and `API_KEY`, then run `node scripts/rate-limit-check.mjs` to capture rate-limit evidence from the live API. Save the terminal output for the submission; the script expects at least one `429` after the configured write limit.
 
 ## Design choices and trade-offs
@@ -69,15 +69,14 @@ New orders default to `pending`. Accepted statuses are `pending`, `paid`, `shipp
 
 ## Deployment
 
-`render.yaml` describes a Render web service and persistent data disk. The service needs persistent storage because the JSON repository is intentionally durable. If the host requires a paid plan for a persistent disk, select one before provisioning; do not deploy this file-backed implementation on ephemeral storage for a submission demo.
+`render.yaml` describes a no-cost Render web service. This workspace's Render account is on the Hobby plan with no payment method, so the deployed demo uses ephemeral storage: orders survive while the instance runs but may be lost on restart or redeploy. Local storage remains durable. A persistent disk requires a paid Render plan; do not enable one without setting an approved budget.
 
-1. Push this repository to GitHub and create a Render service from the repository using the blueprint. Review the plan and disk cost in Render before creating it.
-2. Set `API_KEY` to a long random secret in the service environment. Set `DATA_DIR=/var/data` (the blueprint already does this).
-3. Deploy and verify `https://<service>.onrender.com/health` returns `200`.
-4. Replace the placeholder server URL in `openapi.yaml` and `baseUrl` in the Postman collection with the actual service origin. Configure the Postman `apiKey` variable locally; do not commit the secret.
-5. Run the Postman collection against that live origin and save representative responses for your submission.
+1. The public repository is [rosnnn/code-to-couture-orders-api](https://github.com/rosnnn/code-to-couture-orders-api); the free Render service is deployed at https://code-to-couture-orders-api-tqls.onrender.com.
+2. Render generated `API_KEY` in the service environment. Set the Postman `apiKey` variable locally from Render; do not commit or record the secret.
+3. Verify `https://code-to-couture-orders-api-tqls.onrender.com/health` returns `200`, then run the Postman collection through create, read, update, and cancel.
+4. The OpenAPI server and Postman `baseUrl` already point to the live origin. Save representative live responses and rate-limit terminal output for submission.
 
-The deployment URL cannot be filled in until the repository is pushed and a hosting service is created. Hosting and a persistent volume require access to the user's external account and may incur a charge; no account or budget was provided in this workspace.
+The free service has ephemeral storage, so orders may be lost after a restart or redeploy. It can also spin down while idle and take 50 seconds or more to answer its first request afterward. A persistent volume requires a paid plan.
 
 ## System design write-up
 
@@ -90,7 +89,8 @@ See [`docs/system-design.md`](docs/system-design.md). It includes the required e
 - [x] System design write-up with embedded diagram image
 - [x] OpenAPI document and Postman collection examples
 - [x] Render deployment blueprint
-- [ ] Publicly deployed base URL and live requests (requires hosting account, persistent disk, and deployment)
+- [x] Public deployment: https://code-to-couture-orders-api-tqls.onrender.com (Render reports the service live)
+- [ ] Live CRUD requests, rate-limit output, and response evidence
 - [ ] 8-12 minute screen recording with the live API and walkthrough (requires recording and share link)
 - [ ] GitHub repository link and submission email with subject code `BE-CTC-2026`
 

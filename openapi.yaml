@@ -2,10 +2,10 @@ openapi: 3.0.3
 info:
   title: Code To Couture Orders API
   version: 1.0.0
-  description: Order management API. Set the server URL to the deployed base URL. Write operations require X-API-Key.
+  description: Order management API. Write operations require X-API-Key.
 servers:
-  - url: https://YOUR-DEPLOYED-SERVICE.onrender.com
-    description: Replace with the live Render URL after deployment
+  - url: https://code-to-couture-orders-api-tqls.onrender.com
+    description: Live Render demo (free instance may spin down)
 tags:
   - name: Health
   - name: Orders
