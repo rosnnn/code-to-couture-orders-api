@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: code-to-couture-orders-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: API_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: orders-data
+      mountPath: /var/data
+      sizeGB: 1
