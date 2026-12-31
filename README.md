@@ -55,6 +55,7 @@ New orders default to `pending`. Accepted statuses are `pending`, `paid`, `shipp
 
 - OpenAPI contract and response examples: [`openapi.yaml`](openapi.yaml)
 - Importable Postman collection: [`postman/Code-To-Couture-Orders.postman_collection.json`](postman/Code-To-Couture-Orders.postman_collection.json)
+- 8–12 minute recording outline: [`docs/walkthrough-outline.md`](docs/walkthrough-outline.md)
 - The collection's `baseUrl` is set to the live deployment. Set `apiKey` to the deployment secret in Postman (keep it local). Run Health, Create, Read, Update, then Cancel. Create saves the order ID to a collection variable.
 - After deployment, set `BASE_URL` and `API_KEY`, then run `node scripts/rate-limit-check.mjs` to capture rate-limit evidence from the live API. Save the terminal output for the submission; the script expects at least one `429` after the configured write limit.
 
@@ -92,6 +93,7 @@ See [`docs/system-design.md`](docs/system-design.md). It includes the required e
 - [x] Public deployment: https://code-to-couture-orders-api-tqls.onrender.com (Render reports the service live)
 - [ ] Live CRUD requests, rate-limit output, and response evidence
 - [ ] 8-12 minute screen recording with the live API and walkthrough (requires recording and share link)
-- [ ] GitHub repository link and submission email with subject code `BE-CTC-2026`
+- [x] Public GitHub repository: https://github.com/rosnnn/code-to-couture-orders-api
+- [ ] Submission email with subject code `BE-CTC-2026` (draft it using the assignment recipient details; send after attaching the recording link)
 
 Do not include the API key in screenshots, recordings, source control, or email. The walkthrough should show the live requests, explain the main API code and tests, then walk through the architecture diagram in your own words.

@@ -7,19 +7,23 @@ if (!baseUrl || !apiKey) {
 
 const count = Number(process.env.REQUEST_COUNT || 40);
 const payload = { customer: 'Rate limit demo', items: [{ product: 'Test item', quantity: 1, price: 1 }] };
-const outcomes = new Map();
-for (let index = 0; index < count; index++) {
-  const response = await fetch(`${baseUrl}/api/v1/orders`, {
+const responses = await Promise.all(Array.from({ length: count }, (_, index) =>
+  fetch(`${baseUrl}/api/v1/orders`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'idempotency-key': `rate-check-${Date.now()}-${index}` },
     body: JSON.stringify(payload),
-  });
+  })
+));
+const outcomes = new Map();
+for (const [index, response] of responses.entries()) {
   outcomes.set(response.status, (outcomes.get(response.status) || 0) + 1);
-  if (response.status === 429) {
+  if (response.status === 429 && !outcomes.has('reported')) {
     const result = await response.json();
     console.log(`RATE LIMITED at request ${index + 1}; retry-after=${response.headers.get('retry-after')}s; code=${result.error.code}`);
+    outcomes.set('reported', true);
   }
 }
+outcomes.delete('reported');
 console.log(`Target: ${baseUrl}`);
 console.log(`Requests: ${count}`);
 console.log(`HTTP status counts: ${JSON.stringify(Object.fromEntries(outcomes))}`);
